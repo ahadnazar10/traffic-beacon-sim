@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<viewsettings>
+  <scheme name="real world"/>
+  <viewport zoom="300"/>
+  <background-color value="0,0.5,0"/> <!-- Green terrain -->
+  <edges>
+    <laneWidth value="3.2"/>
+    <showLinkJunctions value="0"/>
+    <showLaneBorders value="1"/>
+    <laneEdgeMode value="1"/>
+    <colorScheme name="real world"/>
+  </edges>
+  <vehicles>
+    <showBlinker value="1"/>
+    <colorScheme name="real world"/>
+  </vehicles>
+  <grid show="0"/>
+  <delay value="200"/> <!-- Slower playback (200ms per step) -->
+</viewsettings>

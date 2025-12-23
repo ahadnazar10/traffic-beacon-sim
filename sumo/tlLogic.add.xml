@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<additional>
+
+  <tlLogic id="C" type="static" programID="prog1" offset="0">
+  
+    <!-- North–South Green -->
+    <phase duration="30" state="GGGGrrrrGGGGrrrr"/>
+    <!-- All-Red -->
+    <phase duration="3"  state="rrrrrrrrrrrrrrrr"/>
+    
+    <!-- East–West Green -->
+    <phase duration="30" state="rrrrGGGGrrrrGGGG"/>
+    <!-- All-Red -->
+    <phase duration="3"  state="rrrrrrrrrrrrrrrr"/>
+    
+  </tlLogic>
+
+</additional>

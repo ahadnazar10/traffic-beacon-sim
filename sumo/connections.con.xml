@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<connections xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/connections_file.xsd">
+
+  <!-- From NORTH (heading south): 0=right→W, 1=straight→S, 2=left→E -->
+  <connection from="N_to_C" to="C_to_W" fromLane="0" toLane="0"/>
+  <connection from="N_to_C" to="C_to_S" fromLane="1" toLane="1"/>
+  <connection from="N_to_C" to="C_to_E" fromLane="2" toLane="2"/>
+
+  <!-- From SOUTH (heading north): 0=right→E, 1=straight→N, 2=left→W -->
+  <connection from="S_to_C" to="C_to_E" fromLane="0" toLane="0"/>
+  <connection from="S_to_C" to="C_to_N" fromLane="1" toLane="1"/>
+  <connection from="S_to_C" to="C_to_W" fromLane="2" toLane="2"/>
+
+  <!-- From EAST (heading west): 0=right→N, 1=straight→W, 2=left→S -->
+  <connection from="E_to_C" to="C_to_N" fromLane="0" toLane="0"/>
+  <connection from="E_to_C" to="C_to_W" fromLane="1" toLane="1"/>
+  <connection from="E_to_C" to="C_to_S" fromLane="2" toLane="2"/>
+
+  <!-- From WEST (heading east): 0=right→S, 1=straight→E, 2=left→N -->
+  <connection from="W_to_C" to="C_to_S" fromLane="0" toLane="0"/>
+  <connection from="W_to_C" to="C_to_E" fromLane="1" toLane="1"/>
+  <connection from="W_to_C" to="C_to_N" fromLane="2" toLane="2"/>
+
+</connections>

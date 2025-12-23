@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+
+<!-- ===================== Vehicle Types ===================== -->
+<vType id="car_calm" vClass="passenger" accel="1.5" decel="3.0" sigma="0.7"
+       length="4.5" minGap="2.5" maxSpeed="9.0" color="0,255,0"
+       laneChangeModel="LC2013" lcStrategic="1.0" lcCooperative="0.6"
+       lcSpeedGain="0.4" lcAssertive="0.5" lcKeepRight="0.0"/>
+
+<vType id="car_normal" vClass="passenger" accel="2.6" decel="4.5" sigma="0.5"
+       length="4.5" minGap="2.0" maxSpeed="11.0" color="0,0,255"
+       laneChangeModel="LC2013" lcStrategic="1.0" lcCooperative="0.6"
+       lcSpeedGain="0.4" lcAssertive="0.7" lcKeepRight="0.0"/>
+
+<vType id="car_aggressive" vClass="passenger" accel="3.5" decel="5.0" sigma="0.3"
+       length="4.5" minGap="1.0" maxSpeed="13.0" color="255,0,0"
+       laneChangeModel="LC2013" lcStrategic="1.0" lcCooperative="0.4"
+       lcSpeedGain="0.6" lcAssertive="0.9" lcKeepRight="0.0"/>
+
+<vType id="ev" accel="3.8" decel="5.0" sigma="0.2"
+       length="5.0" minGap="1.0" maxSpeed="15.0" color="255,255,0"
+       laneChangeModel="LC2013" lcStrategic="1.0" lcCooperative="0.8"
+       lcSpeedGain="0.5" lcAssertive="0.8" lcKeepRight="0.0"/>
+
+<!-- ===================== Realistic Vehicle Types ===================== -->
+<vType id="truck" vClass="truck" accel="1.2" decel="2.5" sigma="0.7"
+       length="12.0" width="2.5" minGap="3.0" maxSpeed="7.5" color="128,64,0"
+       laneChangeModel="LC2013" lcStrategic="0.9" lcCooperative="0.5"
+       lcSpeedGain="0.3" lcAssertive="0.3" lcKeepRight="0.0"/>
+
+<vType id="bus" vClass="bus" accel="1.5" decel="2.5" sigma="0.6"
+       length="10.0" width="2.5" minGap="2.5" maxSpeed="8.5" color="255,128,0"
+       laneChangeModel="LC2013" lcStrategic="0.9" lcCooperative="0.6"
+       lcSpeedGain="0.4" lcAssertive="0.5" lcKeepRight="0.0"/>
+
+<vType id="motorcycle" vClass="motorcycle" accel="3.0" decel="5.0" sigma="0.3"
+       length="2.5" width="1.0" minGap="1.0" maxSpeed="14.0" color="0,0,0"
+       laneChangeModel="LC2013" lcStrategic="1.0" lcCooperative="0.8"
+       lcSpeedGain="0.6" lcAssertive="0.8" lcKeepRight="0.0"/>
+
+<!-- ======================== Routes ========================= -->
+<!-- From North -->
+<route id="rN_S" edges="N_to_C C_to_S"/>
+<route id="rN_E" edges="N_to_C C_to_E"/>
+<route id="rN_W" edges="N_to_C C_to_W"/>
+
+<!-- From South -->
+<route id="rS_N" edges="S_to_C C_to_N"/>
+<route id="rS_W" edges="S_to_C C_to_W"/>
+<route id="rS_E" edges="S_to_C C_to_E"/>
+
+<!-- From East -->
+<route id="rE_W" edges="E_to_C C_to_W"/>
+<route id="rE_N" edges="E_to_C C_to_N"/>
+<route id="rE_S" edges="E_to_C C_to_S"/>
+
+<!-- From West -->
+<route id="rW_E" edges="W_to_C C_to_E"/>
+<route id="rW_S" edges="W_to_C C_to_S"/>
+<route id="rW_N" edges="W_to_C C_to_N"/>
+
+<!-- EV corridor -->
+<route id="rWE" edges="W_to_C C_to_E"/>
+
+<!-- ======================== Flows for All Vehicles ========================= -->
+<!-- Helper: Each lane (0=right,1=straight,2=left) gets all types of vehicles -->
+<!-- NORTH -->
+<flow id="flowN_lane0" begin="0" end="900" number="5" type="car_normal" route="rN_E" departLane="0" departSpeed="max"/>
+<flow id="flowN_lane0_truck" begin="0" end="900" number="2" type="truck" route="rN_E" departLane="0" departSpeed="max"/>
+<flow id="flowN_lane0_bus" begin="0" end="900" number="1" type="bus" route="rN_E" departLane="0" departSpeed="max"/>
+<flow id="flowN_lane0_mc" begin="0" end="900" number="5" type="motorcycle" route="rN_E" departLane="0" departSpeed="max"/>
+
+<flow id="flowN_lane1" begin="0" end="900" number="50" type="car_normal" route="rN_S" departLane="1" departSpeed="max"/>
+<flow id="flowN_lane1_truck" begin="0" end="900" number="5" type="truck" route="rN_S" departLane="1" departSpeed="max"/>
+<flow id="flowN_lane1_bus" begin="0" end="900" number="3" type="bus" route="rN_S" departLane="1" departSpeed="max"/>
+<flow id="flowN_lane1_mc" begin="0" end="900" number="10" type="motorcycle" route="rN_S" departLane="1" departSpeed="max"/>
+
+<flow id="flowN_lane2" begin="0" end="900" number="25" type="car_normal" route="rN_W" departLane="2" departSpeed="max"/>
+<flow id="flowN_lane2_truck" begin="0" end="900" number="2" type="truck" route="rN_W" departLane="2" departSpeed="max"/>
+<flow id="flowN_lane2_bus" begin="0" end="900" number="1" type="bus" route="rN_W" departLane="2" departSpeed="max"/>
+<flow id="flowN_lane2_mc" begin="0" end="900" number="5" type="motorcycle" route="rN_W" departLane="2" departSpeed="max"/>
+
+<!-- Repeat for SOUTH -->
+<flow id="flowS_lane0" begin="0" end="900" number="25" type="car_normal" route="rS_W" departLane="0" departSpeed="max"/>
+<flow id="flowS_lane0_truck" begin="0" end="900" number="2" type="truck" route="rS_W" departLane="0" departSpeed="max"/>
+<flow id="flowS_lane0_bus" begin="0" end="900" number="1" type="bus" route="rS_W" departLane="0" departSpeed="max"/>
+<flow id="flowS_lane0_mc" begin="0" end="900" number="5" type="motorcycle" route="rS_W" departLane="0" departSpeed="max"/>
+
+<flow id="flowS_lane1" begin="0" end="900" number="50" type="car_normal" route="rS_N" departLane="1" departSpeed="max"/>
+<flow id="flowS_lane1_truck" begin="0" end="900" number="5" type="truck" route="rS_N" departLane="1" departSpeed="max"/>
+<flow id="flowS_lane1_bus" begin="0" end="900" number="3" type="bus" route="rS_N" departLane="1" departSpeed="max"/>
+<flow id="flowS_lane1_mc" begin="0" end="900" number="10" type="motorcycle" route="rS_N" departLane="1" departSpeed="max"/>
+
+<flow id="flowS_lane2" begin="0" end="900" number="25" type="car_normal" route="rS_E" departLane="2" departSpeed="max"/>
+<flow id="flowS_lane2_truck" begin="0" end="900" number="2" type="truck" route="rS_E" departLane="2" departSpeed="max"/>
+<flow id="flowS_lane2_bus" begin="0" end="900" number="1" type="bus" route="rS_E" departLane="2" departSpeed="max"/>
+<flow id="flowS_lane2_mc" begin="0" end="900" number="5" type="motorcycle" route="rS_E" departLane="2" departSpeed="max"/>
+
+<!-- Repeat for EAST -->
+<flow id="flowE_lane0" begin="0" end="900" number="25" type="car_normal" route="rE_N" departLane="0" departSpeed="max"/>
+<flow id="flowE_lane0_truck" begin="0" end="900" number="2" type="truck" route="rE_N" departLane="0" departSpeed="max"/>
+<flow id="flowE_lane0_bus" begin="0" end="900" number="1" type="bus" route="rE_N" departLane="0" departSpeed="max"/>
+<flow id="flowE_lane0_mc" begin="0" end="900" number="5" type="motorcycle" route="rE_N" departLane="0" departSpeed="max"/>
+
+<flow id="flowE_lane1" begin="0" end="900" number="50" type="car_normal" route="rE_W" departLane="1" departSpeed="max"/>
+<flow id="flowE_lane1_truck" begin="0" end="900" number="5" type="truck" route="rE_W" departLane="1" departSpeed="max"/>
+<flow id="flowE_lane1_bus" begin="0" end="900" number="3" type="bus" route="rE_W" departLane="1" departSpeed="max"/>
+<flow id="flowE_lane1_mc" begin="0" end="900" number="10" type="motorcycle" route="rE_W" departLane="1" departSpeed="max"/>
+
+<flow id="flowE_lane2" begin="0" end="900" number="25" type="car_normal" route="rE_S" departLane="2" departSpeed="max"/>
+<flow id="flowE_lane2_truck" begin="0" end="900" number="2" type="truck" route="rE_S" departLane="2" departSpeed="max"/>
+<flow id="flowE_lane2_bus" begin="0" end="900" number="1" type="bus" route="rE_S" departLane="2" departSpeed="max"/>
+<flow id="flowE_lane2_mc" begin="0" end="900" number="5" type="motorcycle" route="rE_S" departLane="2" departSpeed="max"/>
+
+<!-- Repeat for WEST -->
+<flow id="flowW_lane0" begin="0" end="900" number="25" type="car_normal" route="rW_S" departLane="0" departSpeed="max"/>
+<flow id="flowW_lane0_truck" begin="0" end="900" number="2" type="truck" route="rW_S" departLane="0" departSpeed="max"/>
+<flow id="flowW_lane0_bus" begin="0" end="900" number="1" type="bus" route="rW_S" departLane="0" departSpeed="max"/>
+<flow id="flowW_lane0_mc" begin="0" end="900" number="5" type="motorcycle" route="rW_S" departLane="0" departSpeed="max"/>
+
+<flow id="flowW_lane1" begin="0" end="900" number="50" type="car_normal" route="rW_E" departLane="1" departSpeed="max"/>
+<flow id="flowW_lane1_truck" begin="0" end="900" number="5" type="truck" route="rW_E" departLane="1" departSpeed="max"/>
+<flow id="flowW_lane1_bus" begin="0" end="900" number="3" type="bus" route="rW_E" departLane="1" departSpeed="max"/>
+<flow id="flowW_lane1_mc" begin="0" end="900" number="10" type="motorcycle" route="rW_E" departLane="1" departSpeed="max"/>
+
+<flow id="flowW_lane2" begin="0" end="900" number="25" type="car_normal" route="rW_N" departLane="2" departSpeed="max"/>
+<flow id="flowW_lane2_truck" begin="0" end="900" number="2" type="truck" route="rW_N" departLane="2" departSpeed="max"/>
+<flow id="flowW_lane2_bus" begin="0" end="900" number="1" type="bus" route="rW_N" departLane="2" departSpeed="max"/>
+<flow id="flowW_lane2_mc" begin="0" end="900" number="5" type="motorcycle" route="rW_N" departLane="2" departSpeed="max"/>
+
+<!-- ============== Emergency Vehicles ======================= -->
+<vehicle id="EV_1" type="ev" route="rWE" depart="300" departLane="1" departSpeed="max"/>
+<vehicle id="EV_2" type="ev" route="rWE" depart="600" departLane="1" departSpeed="max"/>
+
+</routes>
