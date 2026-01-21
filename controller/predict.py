@@ -10,7 +10,6 @@ class Predictor:
         self.scaler = None
         self.lookback = 10
         
-        # Try loading model
         try:
             import tensorflow as tf
             import joblib
@@ -26,28 +25,22 @@ class Predictor:
             print(f"[Predictor] ⚠️ Error loading model: {e}")
 
     def predict(self, curr):
-        # Update history
         for e, val in curr.items():
             q = self.hist.setdefault(e, deque(maxlen=self.lookback))
             q.append(val)
             
-        # Use Model if available
         if self.model and self.scaler:
             return self._predict_model(curr)
         else:
             return self._predict_naive(curr)
 
     def _predict_model(self, curr):
-        # Prepare input
-        # Feature order must match training:
-        # density_N/S/E/W, queue_N/S/E/W, speed_N/S/E/W
         features = [
             "density_N", "density_S", "density_E", "density_W",
             "queue_N", "queue_S", "queue_E", "queue_W",
             "speed_N", "speed_S", "speed_E", "speed_W"
         ]
         
-        # Check if we have enough history for all features
         input_data = []
         for f in features:
             q = self.hist.get(f, [])
@@ -55,27 +48,16 @@ class Predictor:
                 return self._predict_naive(curr) # Not enough data yet
             input_data.append(list(q))
             
-        # input_data shape: [12, lookback]
-        # Transpose to [lookback, 12]
         input_arr = np.array(input_data).T 
         
-        # Normalize
-        # Scaler expects [samples, features] -> we have [lookback, 12]
-        # We can pass the whole sequence as "samples" to normalize each step
         input_scaled = self.scaler.transform(input_arr)
         
-        # Reshape for GRU [1, lookback, 12]
         input_reshaped = input_scaled.reshape(1, self.lookback, 12)
         
-        # Predict
-        # Optimization: use model(..., training=False) instead of .predict()
-        # .predict() has overhead for batch processing, direct call is faster for single items
         pred_scaled = self.model(input_reshaped, training=False).numpy()
         
-        # Inverse transform
         pred = self.scaler.inverse_transform(pred_scaled)[0]
         
-        # Output: first 4 values are densities
         return {
             "N": max(0.0, pred[0]),
             "S": max(0.0, pred[1]),
@@ -84,11 +66,7 @@ class Predictor:
         }
 
     def _predict_naive(self, curr):
-        # naive: persistence + linear trend using last few points
-        # fallback uses density keys if available, or tries to map from new keys
         out = {}
-        # Map new keys to simple N/S/E/W for fallback logic if needed, 
-        # but the controller expects N/S/E/W keys in the output.
         
         directions = ["N", "S", "E", "W"]
         for d in directions:

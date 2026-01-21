@@ -1,4 +1,3 @@
-# Test script for the trained GRU model
 import pandas as pd
 import numpy as np
 import joblib
@@ -24,7 +23,6 @@ def load_data():
     return data, features
 
 def build_input_sequence(data, scaler):
-    # take last LOOKBACK rows
     if len(data) < LOOKBACK:
         print(f"⚠️ Not enough data. Need {LOOKBACK} rows, got {len(data)}")
         return None
@@ -39,7 +37,6 @@ def main():
         print("❌ Model or scaler not found. Train the model first.")
         return
 
-    # Load model + scaler
     try:
         model = tf.keras.models.load_model(MODEL_FILE)
         scaler = joblib.load(SCALER_FILE)
@@ -47,20 +44,16 @@ def main():
         print(f"❌ Error loading model/scaler: {e}")
         return
 
-    # Load data
     data, features = load_data()
     if data is None: return
 
-    # Prepare input sequence
     input_seq = build_input_sequence(data, scaler)
     if input_seq is None: return
 
-    # Predict
     try:
         pred_scaled = model.predict(input_seq, verbose=0)
         pred = scaler.inverse_transform(pred_scaled)[0]
 
-        # Print results
         print("\n📌 **Predicted next densities:**")
         for i, f in enumerate(features):
             print(f"  {f}: {pred[i]:.3f}")

@@ -18,7 +18,6 @@ def plot_performance():
         print("⚠️ Log file is empty.")
         return
 
-    # Calculate averages
     avg_encrypt = df["encrypt_ms"].mean()
     avg_predict = df["predict_ms"].mean()
     avg_decision = df["decision_ms"].mean()
@@ -30,10 +29,8 @@ def plot_performance():
     print(f"  - Decision:   {avg_decision:.3f} ms")
     print(f"  - Total Step: {avg_total:.3f} ms")
 
-    # Plotting
     plt.figure(figsize=(10, 6))
     
-    # Plot components
     plt.plot(df["sim_time"], df["encrypt_ms"], label=f"Encryption (avg {avg_encrypt:.2f}ms)", alpha=0.7)
     plt.plot(df["sim_time"], df["predict_ms"], label=f"Prediction (avg {avg_predict:.2f}ms)", linewidth=2)
     plt.plot(df["sim_time"], df["decision_ms"], label=f"Decision (avg {avg_decision:.2f}ms)", alpha=0.7)

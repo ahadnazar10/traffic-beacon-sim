@@ -1,4 +1,3 @@
-# controller/density.py
 from collections import defaultdict
 
 class DensityEstimator:

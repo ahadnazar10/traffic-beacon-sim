@@ -1,67 +1,105 @@
-# traffic-beacon-sim (MVP 30%)
+# Traffic Beacon Sim: AI-Powered Adaptive Traffic Control
 
-This starter kit gives you a working **simulated** pipeline (no real RSUs/sensors):
-- SUMO 4-arm junction with a traffic light
-- Python TraCI controller that:
-  - Generates **vehicle beacons** from SUMO states
-  - Builds a **real-time density** map per approach
-  - Makes a **5-min ahead** naive prediction
-  - Computes **dynamic signal splits** (2-phase) and applies them safely
-  - Detects **emergency vehicles** (simulated) and preempts with a simple policy
-- CSV logging for KPIs
+This project implements a smart traffic light controller that uses **V2I (Vehicle-to-Infrastructure)** beacon data and **Deep Learning (GRU)** to optimize traffic flow in real-time.
 
-## Prereqs
+## Key Features
+-   **AI Prediction**: Uses a GRU (Gated Recurrent Unit) neural network to predict future traffic density.
+-   **Secure V2I**: Encrypts vehicle beacons using AES-256 (GCM).
+-   **Adaptive Control**: Adjusts signal phases based on Queue Length, Wait Time, and AI Predictions.
+-   **High Performance**: Optimized inference loop with near-zero latency (~0.03ms).
 
-- Install **SUMO** and ensure `sumo` / `sumo-gui` and `netconvert` are on PATH
-- `python >= 3.9`
+---
 
-## 1) Build the network
+## 🚀 Getting Started
 
-From the `sumo/` folder:
+### 1. Prerequisites
+-   **Python 3.9+**
+-   **SUMO (Simulation of Urban MObility)**: [Download Here](https://eclipse.dev/sumo/)
+    -   Ensure `sumo-gui` is in your system PATH.
+-   **Git**
 
+### 2. Installation
+
+Clone the repository:
 ```bash
-netconvert -n nodes.nod.xml -e edges.edg.xml -x connections.con.xml --tls.guess -o net.net.xml
+git clone https://github.com/ahadnazar10/traffic-beacon-sim.git
+cd traffic-beacon-sim
 ```
 
-We also provide `tlLogic.add.xml` for explicit TL phases; SUMO will respect it.
-
-## 2) Run the baseline (fixed-time) simulation only
-
+Create and activate a virtual environment (Recommended):
 ```bash
-sumo-gui -c cfg.sumocfg
+# Windows
+python -m venv .venv
+.venv\Scripts\activate
+
+# Mac/Linux
+python3 -m venv .venv
+source .venv/bin/activate
 ```
 
-You should see traffic and periodic EVs.
-
-## 3) Run with the **adaptive controller**
-
-In another terminal from repo root:
-
+Install dependencies:
 ```bash
-python -m venv .venv && source .venv/bin/activate
 pip install -r controller/requirements.txt
-
-# headless
-python controller/main.py --sumo sumo --config sumo/cfg.sumocfg
-
-# with GUI
-python controller/main.py --sumo sumo-gui --config sumo/cfg.sumocfg
 ```
 
-KPIs and logs will be written to `logs/`.
+---
 
-## 4) What works now (≈30%)
+## 🚦 Running the Simulation
 
-- End-to-end loop: beacons → density → short-term prediction → signal plan → apply via TraCI
-- Emergency preemption for EVs moving W→E
-- Safety constraints: min green, amber, all-red preserved
+To run the adaptive controller with the SUMO GUI:
 
-## 5) Next modules (after this runs)
+```bash
+python controller/main.py --sumo sumo-gui --config sumo/cfg.sumocfg --w_pred 0.8
+```
 
-- Replace naive prediction with ARIMA/LSTM
-- Corridor offsets / progression
-- Pedestrian safety module (LPI, min-walk, clearance extension)
-- Uncertainty-aware planning
-- RL optimizer (PPO) as optional policy
+**Arguments:**
+-   `--w_pred 0.8`: Sets the weight of the AI prediction (0.0 = Ignore AI, 1.0 = Fully trust AI).
+-   `--sumo sumo-gui`: Runs with visualization. Use `sumo` for headless mode.
 
-Happy simulating!
+---
+
+## 🧠 ML Model (Training & Testing)
+
+The project comes with a pre-trained model (`model.h5`). If you want to retrain it:
+
+**1. Collect Training Data:**
+Run the simulation in data collection mode:
+```bash
+python controller/main.py --collect_data
+```
+This saves data to `logs/training_data.csv`.
+
+**2. Train the GRU Model:**
+```bash
+python controller/train_gru.py
+```
+This will train the model and save `model.h5` and `scaler.pkl`.
+
+**3. Test the Model (Standalone):**
+To see what the model predicts without running SUMO:
+```bash
+python controller/test_gru.py
+```
+
+---
+
+## ⚡ Performance Verification
+
+To verify that the AI is running efficiently (low overhead):
+
+1.  Run the simulation (it logs performance to `logs/performance.csv`).
+2.  Run the plotter:
+```bash
+python controller/plot_performance.py
+```
+This generates a graph at `logs/performance_graph.png`.
+
+---
+
+## 📂 Project Structure
+-   `controller/main.py`: Main control loop.
+-   `controller/train_gru.py`: Model training script.
+-   `controller/predict.py`: Inference engine.
+-   `controller/secure_v2i.py`: Encryption module.
+-   `sumo/`: SUMO network files.
+-   `logs/`: Simulation logs and graphs.

@@ -8,7 +8,6 @@ def analyze(file_path, label):
     
     df = pd.read_csv(file_path)
     
-    # Calculate metrics
     avg_wait = df[["avg_wait_N", "avg_wait_S", "avg_wait_E", "avg_wait_W"]].mean().mean()
     avg_queue = df[["qN", "qS", "qE", "qW"]].mean().mean()
     avg_speed = df["avg_speed"].mean()

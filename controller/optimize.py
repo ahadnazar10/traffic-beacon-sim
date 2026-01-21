@@ -12,7 +12,6 @@ class Optimizer:
         self.amber = amber
         self.all_red = all_red
 
-        # For smoothing
         self.prev_ns = 0
         self.prev_ew = 0
         self.prev_plan = {"NS": cycle/2, "EW": cycle/2}
@@ -22,18 +21,15 @@ class Optimizer:
         Compute adaptive plan with smoothing and hysteresis.
         dens_map keys: N, S, E, W (density 0–1)
         """
-        # --- 1. Combine & weight queues ---
         ns_density = (dens_map.get("N", 0) + dens_map.get("S", 0)) / 2
         ew_density = (dens_map.get("E", 0) + dens_map.get("W", 0)) / 2
 
-        # --- 2. Apply smoothing (EMA filter) ---
         alpha = 0.4
         ns_smooth = alpha * ns_density + (1 - alpha) * self.prev_ns
         ew_smooth = alpha * ew_density + (1 - alpha) * self.prev_ew
 
         self.prev_ns, self.prev_ew = ns_smooth, ew_smooth
 
-        # --- 3. Compute density ratio ---
         total = ns_smooth + ew_smooth
         if total == 0:
             g_ns = g_ew = self.cycle / 2
@@ -41,26 +37,21 @@ class Optimizer:
             ratio_ns = ns_smooth / total
             ratio_ew = ew_smooth / total
 
-            # Weighted toward busy approaches
             g_ns = self.cycle * ratio_ns
             g_ew = self.cycle * ratio_ew
 
-        # --- 4. Clamp values ---
         g_ns = max(self.min_g, min(self.max_g, g_ns))
         g_ew = max(self.min_g, min(self.max_g, g_ew))
 
-        # --- 5. Apply hysteresis (only switch significantly) ---
         diff = abs(g_ns - self.prev_plan["NS"])
         if diff < 4:  # don't flip if change small
             g_ns = self.prev_plan["NS"]
             g_ew = self.prev_plan["EW"]
 
-        # --- 6. Smooth adjustment ---
         step_limit = 5
         g_ns = self._approach(self.prev_plan["NS"], g_ns, step_limit)
         g_ew = self._approach(self.prev_plan["EW"], g_ew, step_limit)
 
-        # --- 7. Normalize total ---
         norm_factor = g_ns + g_ew
         if norm_factor > 0:
             scale = (self.cycle - 2 * (self.amber + self.all_red)) / norm_factor
